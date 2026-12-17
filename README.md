@@ -83,10 +83,10 @@ No additional dependencies or installation are required.
 
 ## 📄 License
 
-This project is created for personal portfolio and educational purposes.
+This project is created for personal portfolio.
 
 ---
 
 **Designed and Developed by Chinmay Nair**
 
-*Prodigy Infotech Web Development Internship – Task 04*
+
