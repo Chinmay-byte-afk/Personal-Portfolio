@@ -348,8 +348,8 @@
     .skill-card:hover::before { opacity: 1; }
 
     .skill-icon { font-size: 1.8rem; }
-    .skill-icon svg { width: 2rem; height: 2rem; display: block; }
-    .git-skill-icon svg { fill: var(--accent1); }
+    .github-skill-icon { color: var(--accent1); }
+    .github-skill-icon svg { width: 2rem; height: 2rem; display: block; fill: currentColor; }
     .skill-name {
       font-family: 'Syne', sans-serif;
       font-weight: 700; font-size: .9rem;
@@ -434,12 +434,12 @@
     /* ── GROUPED LEADERSHIP EXPERIENCE ── */
     .org-card {
       background: var(--card);
-      border: 1px solid var(--accent3);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.6rem 1.8rem;
+      padding: 1.75rem 2rem;
       display: grid;
       grid-template-columns: auto 1fr;
-      gap: 1.25rem;
+      gap: 1.5rem;
       position: relative;
       overflow: hidden;
       transition: border-color .25s, transform .25s;
@@ -449,22 +449,31 @@
       position: absolute;
       left: 0; top: 0; bottom: 0;
       width: 3px;
-      background: var(--accent3);
+      background: linear-gradient(180deg, var(--accent1), var(--accent2));
     }
     .org-card:hover {
-      border-color: var(--accent3);
+      border-color: var(--accent1);
       transform: translateY(-2px);
     }
     .org-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
     .org-name { font-family: 'Syne', sans-serif; font-size: 1.08rem; font-weight: 700; margin-bottom: .25rem; }
-    .org-duration { color: var(--muted); font-size: .82rem; }
-    .role-timeline { position: relative; margin-left: .35rem; padding-left: 1.35rem; border-left: 2px solid rgba(246,224,94,.42); }
+    .org-duration { display: inline-block; margin-top: 0; flex-shrink: 0; }
+    .role-timeline { position: relative; margin-left: .35rem; padding-left: 1.35rem; }
     .role-entry { position: relative; padding: 0 0 1.2rem .2rem; }
     .role-entry:last-child { padding-bottom: 0; }
     .role-entry::before {
       content: ''; position: absolute; left: -1.78rem; top: .28rem;
       width: 9px; height: 9px; border-radius: 50%;
       background: var(--accent3); box-shadow: 0 0 0 4px var(--card);
+      z-index: 1;
+    }
+    .role-entry:not(:last-child)::after {
+      content: ''; position: absolute;
+      left: calc(-1.78rem + 3.5px);
+      top: calc(.28rem + 9px);
+      bottom: -.28rem;
+      width: 2px;
+      background: var(--accent3);
     }
     .role-topline { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; flex-wrap: wrap; }
     .role-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .98rem; }
@@ -810,7 +819,7 @@
       <span class="first">Chinmay</span><br/>
       <span class="last">Nair</span>
     </h1>
-    <p class="hero-sub"><strong>Full-stack web developer</strong> and CSE student at SRM, interested in AI/ML and competitive programming.</p>
+    <p class="hero-sub"><strong>Full-stack web developer</strong> and CSE student at SRM, interested in AI/ML and exploring cybersecurity.</p>
     <div class="hero-cta">
       <a href="#contact" class="btn btn-primary">Let's Connect →</a>
       <a href="https://github.com/Chinmay-byte-afk" target="_blank" class="btn btn-outline">GitHub ↗</a>
@@ -954,9 +963,13 @@
       <span class="skill-level comfortable">Comfortable</span>
     </div>
     <div class="skill-card">
-      <div class="skill-icon git-skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.75 2.3 3.4 1.63.1-.73.39-1.22.7-1.5-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.6 5.23-5.09 5.51.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></div>
+      <div class="skill-icon github-skill-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img" aria-label="GitHub">
+          <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.75 2.3 3.4 1.63.1-.73.39-1.22.7-1.5-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.6 5.23-5.09 5.51.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+        </svg>
+      </div>
       <div class="skill-name">Git &amp; GitHub</div>
-      <span class="skill-level learning">Comfortable</span>
+      <span class="skill-level comfortable">Comfortable</span>
     </div>
     <div class="skill-card">
       <div class="skill-icon">💡</div>
@@ -1076,23 +1089,20 @@
       <div class="exp-icon">🛰️</div>
       <div>
         <div class="org-heading">
-          <div>
-            <div class="org-name">Team RUDRA – SRM Mars Rover</div>
-            <div class="org-duration">Sep 2026 – Present · 4 mos</div>
-          </div>
+          <div class="org-name">Team RUDRA – SRM Mars Rover</div>
+          <span class="exp-badge active org-duration">Nov 2026 – Present</span>
         </div>
         <div class="role-timeline">
           <div class="role-entry">
             <div class="role-topline">
               <div class="role-title">Corporate Member</div>
-              <span class="role-dates">Nov 2026 – Present</span>
             </div>
             <div class="role-desc">Sponsor outreach, corporate coordination, documentation, and budget and deadline tracking.</div>
           </div>
           <div class="role-entry">
             <div class="role-topline">
               <div class="role-title">Corporate Trainee</div>
-              <span class="role-dates">Sep 2026 – Nov 2026</span>
+              <span class="exp-badge active role-dates">Sep 2026 – Nov 2026</span>
             </div>
           </div>
         </div>
@@ -1111,23 +1121,20 @@
       <div class="exp-icon">🤝</div>
       <div>
         <div class="org-heading">
-          <div>
-            <div class="org-name">AARUUSH, SRM University</div>
-            <div class="org-duration">Aug 2025 – Oct 2026 · 1 yr 3 mos</div>
-          </div>
+          <div class="org-name">AARUUSH, SRM University</div>
+          <span class="exp-badge active org-duration">Aug 2025 – Oct 2026</span>
         </div>
         <div class="role-timeline">
           <div class="role-entry">
             <div class="role-topline">
               <div class="role-title">Workshop and Expos Committee Member</div>
-              <span class="role-dates">Jan 2026 – Oct 2026</span>
+              <span class="exp-badge active role-dates">Jan 2026 – Oct 2026</span>
             </div>
             <div class="role-desc">Supported the planning and organisation of workshops and expos.</div>
           </div>
           <div class="role-entry">
             <div class="role-topline">
               <div class="role-title">Outreach Committee Member</div>
-              <span class="role-dates">Aug 2025 – Oct 2026</span>
             </div>
             <div class="role-desc">Reached out to companies and external partners and supported event collaborations.</div>
           </div>
@@ -1197,8 +1204,8 @@
 
 <!-- ── EXTRA ── -->
 <section id="extra">
-  <div class="section-label">Beyond Code</div>
-  <h2 class="section-title">Extracurriculars</h2>
+  <div class="section-label">Beyond the Classroom</div>
+  <h2 class="section-title">Interests &amp; Activities</h2>
 
   <div class="extra-grid reveal">
     <div class="extra-card">
@@ -1212,14 +1219,9 @@
       <div class="extra-desc">Played at school level. Team player on and off the field.</div>
     </div>
     <div class="extra-card">
-      <div class="extra-emoji">🧠</div>
-      <div class="extra-name">Competitive Programming</div>
-      <div class="extra-desc">Regular practice on coding platforms to sharpen algorithmic thinking.</div>
-    </div>
-    <div class="extra-card">
-      <div class="extra-emoji">🌐</div>
-      <div class="extra-name">Open Source</div>
-      <div class="extra-desc">Building and sharing projects on GitHub to contribute to the community.</div>
+      <div class="extra-emoji">🛡️</div>
+      <div class="extra-name">Exploring Cybersecurity</div>
+      <div class="extra-desc">Building an understanding of cybersecurity fundamentals and how applications and systems are kept secure.</div>
     </div>
   </div>
 </section>
