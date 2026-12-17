@@ -428,6 +428,35 @@
       color: var(--accent3);
     }
 
+
+    /* ── GROUPED LEADERSHIP EXPERIENCE ── */
+    .org-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.6rem 1.8rem;
+      display: grid; grid-template-columns: auto 1fr; gap: 1.25rem;
+      position: relative; overflow: hidden; transition: border-color .25s;
+    }
+    .org-card::after {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, var(--accent1), var(--accent2));
+    }
+    .org-card:hover { border-color: var(--accent1); }
+    .org-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+    .org-name { font-family: 'Syne', sans-serif; font-size: 1.08rem; font-weight: 700; margin-bottom: .25rem; }
+    .org-duration { color: var(--muted); font-size: .82rem; }
+    .role-timeline { position: relative; margin-left: .35rem; padding-left: 1.35rem; border-left: 2px solid rgba(113,128,150,.28); }
+    .role-entry { position: relative; padding: 0 0 1.2rem .2rem; }
+    .role-entry:last-child { padding-bottom: 0; }
+    .role-entry::before {
+      content: ''; position: absolute; left: -1.78rem; top: .28rem;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent1); box-shadow: 0 0 0 4px var(--card);
+    }
+    .role-topline { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; flex-wrap: wrap; }
+    .role-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .98rem; }
+    .role-dates { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+    .role-desc { color: var(--muted); font-size: .86rem; line-height: 1.65; margin-top: .35rem; }
+
     /* ── CERTS ── */
     #certifications { background: var(--bg); }
 
@@ -670,6 +699,10 @@
     @media (max-width: 600px) {
       .nav-links { display: none; }
       .exp-card  { grid-template-columns: auto 1fr; }
+      .org-card { grid-template-columns: 1fr; padding: 1.35rem 1.2rem; }
+      .org-card > .exp-icon { margin-left: .1rem; }
+      .role-topline { flex-direction: column; gap: .2rem; }
+      .role-dates { white-space: normal; }
       .exp-badge { display: none; }
     }
   </style>
@@ -843,7 +876,7 @@
     <div class="skill-card">
       <div class="skill-icon">🐱</div>
       <div class="skill-name">Git &amp; GitHub</div>
-      <span class="skill-level learning">Learning</span>
+      <span class="skill-level learning">Comfortable</span>
     </div>
     <div class="skill-card">
       <div class="skill-icon">💡</div>
@@ -968,14 +1001,31 @@
       </div>
       <span class="exp-badge active">Nov 2026 – Present</span>
     </div>
-    <div class="exp-card">
+    <div class="org-card">
       <div class="exp-icon">🛰️</div>
       <div>
-        <div class="exp-role">Corporate Member</div>
-        <div class="exp-company">Team Rudra, SRM Mars Rover</div>
-        <div class="exp-desc">Sponsor outreach, documentation, budget and deadline tracking. Corporate Trainee from Sep to Nov 2026.</div>
+        <div class="org-heading">
+          <div>
+            <div class="org-name">Team RUDRA – SRM Mars Rover</div>
+            <div class="org-duration">Sep 2026 – Present · 4 mos</div>
+          </div>
+        </div>
+        <div class="role-timeline">
+          <div class="role-entry">
+            <div class="role-topline">
+              <div class="role-title">Corporate Member</div>
+              <span class="role-dates">Nov 2026 – Present</span>
+            </div>
+            <div class="role-desc">Sponsor outreach, corporate coordination, documentation, and budget and deadline tracking.</div>
+          </div>
+          <div class="role-entry">
+            <div class="role-topline">
+              <div class="role-title">Corporate Trainee</div>
+              <span class="role-dates">Sep 2026 – Nov 2026</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <span class="exp-badge active">Nov 2026 – Present</span>
     </div>
     <div class="exp-card">
       <div class="exp-icon">📅</div>
@@ -986,14 +1036,32 @@
       </div>
       <span class="exp-badge active">Sep 2026 – Present</span>
     </div>
-    <div class="exp-card">
+    <div class="org-card">
       <div class="exp-icon">🤝</div>
       <div>
-        <div class="exp-role">Committee Member</div>
-        <div class="exp-company">AARUUSH, SRM</div>
-        <div class="exp-desc">Outreach to companies and partners; organised workshops and expos.</div>
+        <div class="org-heading">
+          <div>
+            <div class="org-name">AARUUSH, SRM University</div>
+            <div class="org-duration">Aug 2025 – Oct 2026 · 1 yr 3 mos</div>
+          </div>
+        </div>
+        <div class="role-timeline">
+          <div class="role-entry">
+            <div class="role-topline">
+              <div class="role-title">Workshop and Expos Committee Member</div>
+              <span class="role-dates">Jan 2026 – Oct 2026</span>
+            </div>
+            <div class="role-desc">Supported the planning and organisation of workshops and expos.</div>
+          </div>
+          <div class="role-entry">
+            <div class="role-topline">
+              <div class="role-title">Outreach Committee Member</div>
+              <span class="role-dates">Aug 2025 – Oct 2026</span>
+            </div>
+            <div class="role-desc">Reached out to companies and external partners and supported event collaborations.</div>
+          </div>
+        </div>
       </div>
-      <span class="exp-badge active">Aug 2025 – Sep 2026</span>
     </div>
     <div class="exp-card">
       <div class="exp-icon">🌱</div>
@@ -1111,22 +1179,24 @@
       </div>
     </div>
 
-    <form class="contact-form" onsubmit="handleSubmit(event)">
+    <form class="contact-form" id="contactForm">
       <div class="form-group">
-        <label>YOUR NAME</label>
-        <input type="text" placeholder="John Doe" required/>
+        <label for="contactName">YOUR NAME</label>
+        <input id="contactName" name="name" type="text" placeholder="John Doe" autocomplete="name" required/>
       </div>
       <div class="form-group">
-        <label>EMAIL</label>
-        <input type="email" placeholder="hello@example.com" required/>
+        <label for="contactEmail">EMAIL</label>
+        <input id="contactEmail" name="email" type="email" placeholder="hello@example.com" autocomplete="email" required/>
       </div>
       <div class="form-group">
-        <label>MESSAGE</label>
-        <textarea placeholder="What's on your mind?" required></textarea>
+        <label for="contactMessage">MESSAGE</label>
+        <textarea id="contactMessage" name="message" placeholder="What's on your mind?" required></textarea>
       </div>
-      <button type="submit" class="btn btn-primary" style="align-self:flex-start;">
-        Open in email ✉️
+      <input type="hidden" name="_subject" value="New message from Chinmay's portfolio"/>
+      <button type="submit" class="btn btn-primary" id="contactSubmit" style="align-self:flex-start;">
+        Send Message ↗
       </button>
+      <p id="contactStatus" role="status" aria-live="polite" style="color:var(--muted);font-size:.85rem;line-height:1.5;"></p>
     </form>
   </div>
 </section>
@@ -1165,13 +1235,42 @@
   }, { threshold: 0.3 });
   skillBars.forEach(b => { b.style.animationPlayState = 'paused'; skillObs.observe(b); });
 
-  /* ── Form submit ── */
-  function handleSubmit(e) {
+  /* ── Contact form: FormSubmit integration for static GitHub Pages ── */
+  const contactForm = document.getElementById('contactForm');
+  const contactStatus = document.getElementById('contactStatus');
+  const contactSubmit = document.getElementById('contactSubmit');
+
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const [n, m, t] = e.target.querySelectorAll('input, textarea');
-    location.href = 'mailto:chinmay0303@gmail.com?subject=' + encodeURIComponent('Portfolio message from ' + n.value) + '&body=' + encodeURIComponent(t.value + '\n\nReply to: ' + m.value);
-    
-  }
+    const payload = Object.fromEntries(new FormData(contactForm).entries());
+
+    contactSubmit.disabled = true;
+    contactSubmit.textContent = 'Sending...';
+    contactStatus.textContent = '';
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/chinmay0303@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+
+      if (!response.ok || result.success !== 'true') {
+        throw new Error(result.message || 'Message could not be sent.');
+      }
+
+      contactStatus.textContent = 'Thanks! Your message has been sent successfully.';
+      contactStatus.style.color = 'var(--accent1)';
+      contactForm.reset();
+    } catch (error) {
+      contactStatus.textContent = 'Message could not be sent. Please email chinmay0303@gmail.com directly.';
+      contactStatus.style.color = 'var(--accent3)';
+    } finally {
+      contactSubmit.disabled = false;
+      contactSubmit.textContent = 'Send Message ↗';
+    }
+  });
 
   /* ── Smooth nav highlight ── */
   const sections = document.querySelectorAll('section[id]');
